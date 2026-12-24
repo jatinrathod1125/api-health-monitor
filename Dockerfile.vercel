@@ -34,7 +34,7 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 WORKDIR /var/www
 
 # fresh Laravel 11 skeleton (brings .env.example, public/, bootstrap/...)
-RUN composer create-project laravel/laravel:^11.0 /tmp/skeleton --no-interaction --prefer-dist \
+RUN composer create-project laravel/laravel:^12.0 /tmp/skeleton --no-interaction --prefer-dist \
     && cp -a /tmp/skeleton/. /var/www/ \
     && rm -rf /tmp/skeleton
 
