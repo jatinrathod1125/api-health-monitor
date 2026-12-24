@@ -4,6 +4,10 @@ A website / API **uptime monitor** built with **Laravel Blade**, **Tailwind CSS*
 
 This is my **medium-level project**. After a basic CRUD project, I wanted to build something closer to real production work: scheduled background checks, HTTP client, charts, incidents and uptime calculation — the kind of tool every company uses but students rarely build.
 
+🌐 **Live demo:** https://api-health-monitor.vercel.app
+
+It comes pre-loaded with **30+ real free public APIs** (no API key needed) — JSONPlaceholder, GitHub API, Open-Meteo, CoinGecko, PokeAPI and more — so the dashboard is monitoring actual services from the first minute.
+
 ## ✨ Features
 
 - ✅ **Dashboard** — total / up / down monitors, average response time, 24h uptime %
@@ -15,7 +19,7 @@ This is my **medium-level project**. After a basic CRUD project, I wanted to bui
 - ✅ **Incident log** — when a site goes down an incident opens, when it recovers it closes with downtime duration
 - ✅ **Live search + status filter + pagination** via jQuery AJAX, list auto-refreshes every 30 seconds
 - ✅ **Dark dashboard UI** with Tailwind CSS
-- ✅ Seeder with real websites (Google, GitHub, my portfolio…) + 24h of sample check history
+- ✅ Seeder with **30+ real free APIs** + my portfolio site + 24h of sample check history (idempotent — safe to run on every deploy)
 - ✅ Feature tests using `Http::fake()` — no real internet calls in tests
 
 ## 📸 Screenshots
@@ -28,6 +32,21 @@ This is my **medium-level project**. After a basic CRUD project, I wanted to bui
 
 ### Monitor Detail + Response Chart
 ![Monitor detail](screenshots/03-detail.png)
+
+## 🌍 Monitored Free APIs (seeded)
+
+All free, no API key required:
+
+| Category | APIs |
+|---|---|
+| Developer | JSONPlaceholder, GitHub API, DummyJSON, FakeStore, ReqRes, Httpbin |
+| Data | Open-Meteo Weather, ExchangeRate, CoinGecko, IPify, Zippopotam, Universities, Open Library, Wikipedia, Hacker News, Cloudflare Trace |
+| Fun | Dog CEO, Cat Facts, Advice Slip, Bored API, JokeAPI, Chuck Norris, Open Trivia, Deck of Cards |
+| Prediction | Agify, Genderize, Nationalize, RandomUser |
+| Entertainment | PokeAPI, Rick and Morty API, SWAPI |
+| My sites | Jatin OS Portfolio, Google |
+
+Plus one demo-down monitor so the incident log is never empty.
 
 ## 🛠 Tech Stack
 
@@ -62,6 +81,10 @@ php artisan serve
 ```
 
 Then open http://127.0.0.1:8000
+
+## ☁️ Deploy (Vercel)
+
+The repo includes `Dockerfile.vercel` + `vercel.json` for Vercel's Container Runtime. The image creates a fresh Laravel 11 skeleton, copies this app over it, builds assets with Vite, and on start runs migrations + the idempotent seeder on SQLite, then serves with `php -S`. Import the repo in Vercel and deploy — no env vars required (`APP_KEY` is auto-generated if not set).
 
 ## ⏰ How Scheduled Checks Work
 
