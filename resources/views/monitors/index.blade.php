@@ -6,8 +6,8 @@
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold">Monitors</h1>
         <a href="{{ route('monitors.create') }}"
-           class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">
-            + Add Monitor
+           class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm whitespace-nowrap">
+            + Add<span class="hidden sm:inline"> Monitor</span>
         </a>
     </div>
 
