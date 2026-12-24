@@ -4,7 +4,7 @@ A website / API **uptime monitor** built with **Laravel Blade**, **Tailwind CSS*
 
 This is my **medium-level project**. After a basic CRUD project, I wanted to build something closer to real production work: scheduled background checks, HTTP client, charts, incidents and uptime calculation — the kind of tool every company uses but students rarely build.
 
-🌐 **Live demo:** https://api-health-monitor.vercel.app
+🌐 **Live demo:** https://api-health-monitor-six.vercel.app
 
 It comes pre-loaded with **30+ real free public APIs** (no API key needed) — JSONPlaceholder, GitHub API, Open-Meteo, CoinGecko, PokeAPI and more — so the dashboard is monitoring actual services from the first minute.
 
