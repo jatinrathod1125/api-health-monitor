@@ -6,7 +6,7 @@
     <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
 
     {{-- stats cards --}}
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 mb-8">
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
             <p class="text-xs text-slate-400">Total Monitors</p>
             <p class="text-3xl font-bold mt-1">{{ $stats['total'] }}</p>
@@ -31,28 +31,28 @@
 
     <div class="grid md:grid-cols-3 gap-6">
         {{-- monitor list --}}
-        <div class="md:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <div class="md:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="font-semibold">Monitors</h2>
                 <a href="{{ route('monitors.index') }}" class="text-sm text-emerald-400 hover:underline">View all</a>
             </div>
 
             @forelse ($monitors as $monitor)
-                <div class="flex items-center justify-between py-3 border-b border-slate-800 last:border-0" id="row-{{ $monitor->id }}">
-                    <div class="flex items-center gap-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 border-b border-slate-800 last:border-0" id="row-{{ $monitor->id }}">
+                    <div class="flex items-center gap-3 min-w-0 flex-1 basis-[60%]">
                         <span class="status-dot w-2.5 h-2.5 rounded-full shrink-0
                             {{ $monitor->current_status === 'up' ? 'bg-emerald-400' : ($monitor->current_status === 'down' ? 'bg-red-500' : 'bg-slate-500') }}"></span>
                         <div class="min-w-0">
-                            <a href="{{ route('monitors.show', $monitor) }}" class="font-medium hover:text-emerald-400">{{ $monitor->name }}</a>
+                            <a href="{{ route('monitors.show', $monitor) }}" class="font-medium hover:text-emerald-400 block truncate">{{ $monitor->name }}</a>
                             <p class="text-xs text-slate-400 truncate">{{ $monitor->url }}</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-4 text-sm shrink-0">
+                    <div class="flex items-center gap-3 sm:gap-4 text-sm shrink-0 ml-auto">
                         <span class="response-time text-slate-300">
                             {{ $monitor->latestCheck?->response_time_ms ? $monitor->latestCheck->response_time_ms.' ms' : '-' }}
                         </span>
                         <span class="uptime text-slate-400">{{ $monitor->uptime(24) ?? '-' }}%</span>
-                        <button class="check-now bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg text-xs"
+                        <button class="check-now bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg text-xs whitespace-nowrap"
                                 data-id="{{ $monitor->id }}">Check now</button>
                     </div>
                 </div>
