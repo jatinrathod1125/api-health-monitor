@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* dark pagination (Laravel default links) */
+nav[aria-label="Pagination Navigation"] { color: #cbd5e1; font-size: 0.875rem; }
+nav[aria-label="Pagination Navigation"] a,
+nav[aria-label="Pagination Navigation"] span {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+nav[aria-label="Pagination Navigation"] a:hover { background: #1e293b !important; color: #34d399 !important; }
+nav[aria-label="Pagination Navigation"] span[aria-current="page"] span {
+    background: #059669 !important; color: #fff !important;
+}
